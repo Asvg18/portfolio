@@ -1,7 +1,5 @@
 # Aerron Sander V. Gumarao — Portfolio
 
-A single-page portfolio designed in Figma and built as a Figma-style canvas: a hero with physics-driven skill pills and folder navigation, followed by About, Projects, Certifications, Resume, and Contact sections.
-
 ## Tech stack
 
 - **HTML5**: semantic markup with ARIA roles (tabs, dialogs, menus, switches)
@@ -20,7 +18,7 @@ assets/
   img/           Portrait, project covers, certificates, project screens
 css/
   base.css       Tokens, reset, tooltips, toast, shared keyframes
-  components/    Marquee, photo pill, theme switch, marker toolbar, visitor cursor, certificate and screens viewers
+  components/    Marquee, photo pill, theme switch, certificate and screens viewers
   layout/        Hero (home) and the section canvas
   sections/      About, Projects, Certifications, Resume, Contact
 js/
@@ -29,7 +27,7 @@ js/
   home/          Hero: folders, physics playground, Figma cursor, name typing
   canvas/        Section reveal choreography and the section switcher
   sections/      One class per section
-  components/    Reusable UI: viewers, visitor cursor, sticky-note marker and sketchpads, mail menu, copy button, flashcard, comment pins
+  components/    Reusable UI: viewers, mail menu, copy button, flashcard, comment pins
   data/          Content: certifications, project screens, skill pills
 ```
 
