@@ -1,4 +1,4 @@
-import { $, $$, createElement, padNumber, replayClass } from "../core/dom.js";
+import { $, $$, createElement, createIcon, padNumber, replayClass } from "../core/dom.js";
 import { EASE_IOS, clamp, prefersReducedMotion } from "../core/motion.js";
 
 const HASH_PATTERN = /^#screens\/([\w-]+)(?:\/(\d+))?$/;
@@ -51,8 +51,8 @@ export class ScreensViewer {
       description: $("#svDesc", dialog),
       role: $("#svRole", dialog),
       tags: $("#svTags", dialog),
-      cta: $("#svCta", dialog),
-      ctaLabel: $("#svCtaLabel", dialog),
+      part: $("#svPart", dialog),
+      links: $("#svLinks", dialog),
       count: $("#svCount", dialog),
     };
     dialog.tabIndex = -1;
@@ -70,7 +70,6 @@ export class ScreensViewer {
     const card = $(`.pj[data-project="${id}"]`);
     if (!card) return;
     const role = $(".pj-role", card);
-    const github = $('a[href*="github.com"]', card);
     this.#projects[id] = {
       card,
       accent: card.style.getPropertyValue("--accent").trim(),
@@ -79,7 +78,8 @@ export class ScreensViewer {
       description: $(".pj-desc", card).textContent.trim(),
       role: role ? role.textContent.replace(/^\s*Role/, "").trim() : "",
       tags: $$(".pj-tags li", card).map((item) => item.textContent.trim()),
-      github: github ? github.href : "",
+      part: $$(".pj-part-list li", card).map((item) => item.textContent.trim()),
+      links: $$(".pj-actions a", card),
     };
   }
 
@@ -227,17 +227,27 @@ export class ScreensViewer {
     fields.description.textContent = project.description;
     fields.role.textContent = project.role;
     fields.tags.replaceChildren(...project.tags.map((tag) => createElement("li", { text: tag })));
-    const cta = data.cta || (project.github ? { label: "View on GitHub", href: project.github } : null);
-    fields.cta.hidden = !cta;
-    if (cta) {
-      fields.cta.href = cta.href;
-      fields.ctaLabel.textContent = cta.label;
-      if (cta.href.startsWith("mailto:")) fields.cta.removeAttribute("target");
-      else fields.cta.target = "_blank";
-    }
+    fields.part.replaceChildren(...project.part.map((line) => createElement("li", { text: line })));
+    fields.links.replaceChildren(...this.#links(project, data));
     this.#stage.setAttribute("aria-label", `${project.name} screens`);
     this.#renderStrip(id);
     if (animate && !prefersReducedMotion()) replayClass(this.#info, "is-switching");
+  }
+
+  #links(project, data) {
+    const links = project.links.map((source) => {
+      const link = source.cloneNode(true);
+      link.className = "sv-link";
+      return link;
+    });
+    if (data.cta) {
+      links.push(createElement("a", {
+        className: "sv-link",
+        attributes: { href: data.cta.href },
+      }, [createIcon("i-mail"), data.cta.label]));
+    }
+    links[0]?.classList.add("is-primary");
+    return links;
   }
 
   #renderStrip(id) {

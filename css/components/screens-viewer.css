@@ -382,26 +382,33 @@ html.sv-open { overflow: hidden; }
   font: 400 13px/1 var(--sf);
   color: var(--muted);
 }
-.sv-cta {
+.sv-part { align-self: stretch; margin: 26px 0 0; }
+.sv-part-head { margin: 0; font: 400 clamp(28px, 2.2vw, 34px)/1 var(--serif); letter-spacing: -0.01em; }
+.sv-part-list { display: grid; gap: 9px; margin: 12px 0 0; padding: 0 0 0 1.1em; font: 400 15.5px/1.45 var(--sf); }
+.sv-part-list li::marker { color: var(--sv-accent, var(--fig)); }
+.sv-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
+.sv-links:empty { display: none; }
+.sv-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  height: 50px;
-  margin-top: 28px;
-  padding: 0 20px 0 24px;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px 0 14px;
   border-radius: 999px;
-  background: var(--pj-cta);
-  color: var(--pj-cta-ink);
-  font: 500 16px/1 var(--sf);
+  box-shadow: inset 0 0 0 1px var(--pj-btn-line);
+  color: var(--ink);
+  font: 500 15px/1 var(--sf);
   text-decoration: none;
-  transition: transform 0.35s var(--ease-spring), box-shadow 0.3s ease;
+  transition: transform 0.35s var(--ease-spring), background-color 0.2s ease, box-shadow 0.3s ease;
 }
-.sv-cta[hidden] { display: none; }
-.sv-cta .icon { width: 1.1em; height: 1.1em; stroke-width: 2; transition: transform 0.45s var(--ease-spring); }
-.sv-cta:active { transform: scale(0.96); }
+.sv-link.is-primary { background: var(--pj-cta); color: var(--pj-cta-ink); box-shadow: none; }
+.sv-link .icon { width: 1.15em; height: 1.15em; stroke-width: 1.8; }
+.sv-link .pj-out { width: 0.95em; height: 0.95em; stroke-width: 2; opacity: 0.6; transition: transform 0.45s var(--ease-spring), opacity 0.2s ease; }
+.sv-link:active { transform: scale(0.96); }
 @media (hover: hover) {
-  .sv-cta:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18); }
-  .sv-cta:hover .icon { transform: translate(2px, -2px); }
+  .sv-link:hover { background-color: var(--pj-btn-hover); }
+  .sv-link.is-primary:hover { background: var(--pj-cta); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18); }
+  .sv-link:hover .pj-out { opacity: 1; transform: translate(2px, -2px); }
 }
 .sv-keys {
   display: flex;
@@ -433,6 +440,7 @@ html.sv-open { overflow: hidden; }
 .sv-info > :nth-child(4) { --k: 3; }
 .sv-info > :nth-child(5) { --k: 4; }
 .sv-info > :nth-child(6) { --k: 5; }
+.sv-info > :nth-child(7) { --k: 6; }
 @keyframes sv-info-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 .pj-shot img { cursor: zoom-in; }

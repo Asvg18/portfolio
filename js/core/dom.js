@@ -39,6 +39,16 @@ export function splitWords(element, { indexElement = () => false } = {}) {
   element.classList.add("is-split");
 }
 
+export function createIcon(id) {
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icon.setAttribute("class", "icon");
+  icon.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", `#${id}`);
+  icon.append(use);
+  return icon;
+}
+
 export function offsetWithin(element, ancestor) {
   let x = 0;
   let y = 0;

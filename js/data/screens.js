@@ -1,13 +1,4 @@
 export const screens = {
-  checkmateph: {
-    frames: [
-      { file: "01-sign-in", width: 1280, height: 1024, size: "1280 × 1024", name: "Sign in", caption: "Every session starts at the verification desk." },
-      { file: "02-home-feed", width: 1600, height: 760, size: "1600 × 760", name: "Home feed", caption: "Claims arrive with a verdict and their sources." },
-      { file: "03-create-post", width: 1280, height: 992, size: "1280 × 992", name: "Create post", caption: "Opinion or claim? Claims bring their evidence." },
-      { file: "04-government-officials", width: 1600, height: 771, size: "1600 × 771", name: "Government officials", caption: "Verified officials, sorted by branch of government." },
-      { file: "05-verified-sources", width: 1600, height: 760, size: "1600 × 760", name: "Verified sources", caption: "The sources every fact-check is held to." },
-    ],
-  },
   arkive: {
     cta: { label: "Request a walkthrough", href: "mailto:aerronsandergumarao@gmail.com?subject=ARKIVE%20walkthrough" },
     frames: [
@@ -25,6 +16,15 @@ export const screens = {
       { file: "12-user-management", width: 2000, height: 969, size: "1482 × 718", name: "User management", group: "HR", caption: "HR decides who evaluates, and what they can access." },
       { file: "13-review-queue", width: 2000, height: 962, size: "1480 × 712", name: "Review queue", group: "Evaluator", caption: "Evaluators only see interviews that are ready for them." },
       { file: "14-interview-evaluation", width: 2000, height: 976, size: "1479 × 722", name: "Interview evaluation", group: "Evaluator", caption: "The university's interview form, rebuilt as a scorecard." },
+    ],
+  },
+  checkmateph: {
+    frames: [
+      { file: "01-sign-in", width: 1280, height: 1024, size: "1280 × 1024", name: "Sign in", caption: "Every session starts at the verification desk." },
+      { file: "02-home-feed", width: 1600, height: 760, size: "1600 × 760", name: "Home feed", caption: "Claims arrive with a verdict and their sources." },
+      { file: "03-create-post", width: 1280, height: 992, size: "1280 × 992", name: "Create post", caption: "Opinion or claim? Claims bring their evidence." },
+      { file: "04-government-officials", width: 1600, height: 771, size: "1600 × 771", name: "Government officials", caption: "Verified officials, sorted by branch of government." },
+      { file: "05-verified-sources", width: 1600, height: 760, size: "1600 × 760", name: "Verified sources", caption: "The sources every fact-check is held to." },
     ],
   },
   unloque: {
